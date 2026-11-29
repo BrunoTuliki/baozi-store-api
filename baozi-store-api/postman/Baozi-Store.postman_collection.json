@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Baozi Store API",
+    "description": "Testes CRUD para Cliente, Produto e Pedido. Execute a criação de cliente e produto antes de criar pedido.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Criar cliente",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"nome\": \"SEU NOME + SEU RU\",\n  \"clienteDesde\": \"2026-11-28\"\n}", "options": {"raw": {"language": "json"}}},
+            "url": {"raw": "http://localhost:8080/api/clientes", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "clientes"]}
+          }
+        },
+        {
+          "name": "Listar clientes",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:8080/api/clientes", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "clientes"]}}
+        },
+        {
+          "name": "Consultar cliente por ID",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:8080/api/clientes/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "clientes", "1"]}}
+        },
+        {
+          "name": "Excluir cliente",
+          "request": {"method": "DELETE", "url": {"raw": "http://localhost:8080/api/clientes/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "clientes", "1"]}}
+        }
+      ]
+    },
+    {
+      "name": "Produtos",
+      "item": [
+        {
+          "name": "Criar produto",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"nome\": \"Baozi tradicional\",\n  \"preco\": 12.50,\n  \"estoque\": true\n}", "options": {"raw": {"language": "json"}}},
+            "url": {"raw": "http://localhost:8080/api/produtos", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "produtos"]}
+          }
+        },
+        {
+          "name": "Listar produtos",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:8080/api/produtos", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "produtos"]}}
+        },
+        {
+          "name": "Consultar produto por ID",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:8080/api/produtos/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "produtos", "1"]}}
+        },
+        {
+          "name": "Excluir produto",
+          "request": {"method": "DELETE", "url": {"raw": "http://localhost:8080/api/produtos/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "produtos", "1"]}}
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "item": [
+        {
+          "name": "Criar pedido",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"clienteId\": 1,\n  \"produtoId\": 1,\n  \"quantidade\": 3\n}", "options": {"raw": {"language": "json"}}},
+            "url": {"raw": "http://localhost:8080/api/pedidos", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "pedidos"]}
+          }
+        },
+        {
+          "name": "Listar pedidos",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:8080/api/pedidos", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "pedidos"]}}
+        },
+        {
+          "name": "Consultar pedido por ID",
+          "request": {"method": "GET", "url": {"raw": "http://localhost:8080/api/pedidos/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "pedidos", "1"]}}
+        },
+        {
+          "name": "Excluir pedido",
+          "request": {"method": "DELETE", "url": {"raw": "http://localhost:8080/api/pedidos/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "pedidos", "1"]}}
+        }
+      ]
+    }
+  ]
+}

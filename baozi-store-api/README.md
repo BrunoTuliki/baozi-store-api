@@ -14,11 +14,11 @@ Na pasta do projeto, execute:
 mvn spring-boot:run
 ```
 
-A API ficará disponível em `http://localhost:8080`.
+A API ficará disponível em `http://localhost:8082`.
 
 O H2 está configurado em memória. Os dados são reiniciados quando a aplicação é encerrada.
 
-Console H2: `http://localhost:8080/h2-console`
+Console H2: `http://localhost:8082/h2-console`
 - JDBC URL: `jdbc:h2:mem:baozidb`
 - User Name: `sa`
 - Password: deixar vazio
@@ -66,10 +66,10 @@ Ao criar um pedido, a API verifica se o cliente e o produto informados existem.
 
 ## 4. Exemplos para Postman
 
-Todos os exemplos usam `http://localhost:8080` e o cabeçalho `Content-Type: application/json`.
+Todos os exemplos usam `http://localhost:8082` e o cabeçalho `Content-Type: application/json`.
 
 ### Criar cliente
-`POST http://localhost:8080/api/clientes`
+`POST http://localhost:8082/api/clientes`
 
 ```json
 {
@@ -81,7 +81,7 @@ Todos os exemplos usam `http://localhost:8080` e o cabeçalho `Content-Type: app
 Substitua o texto pelo seu nome seguido do RU, conforme solicitado no enunciado. A data pode ser ajustada para a data usada no seu estudo de caso.
 
 ### Criar produto
-`POST http://localhost:8080/api/produtos`
+`POST http://localhost:8082/api/produtos`
 
 ```json
 {
@@ -92,7 +92,7 @@ Substitua o texto pelo seu nome seguido do RU, conforme solicitado no enunciado.
 ```
 
 ### Criar pedido
-`POST http://localhost:8080/api/pedidos`
+`POST http://localhost:8082/api/pedidos`
 
 ```json
 {
@@ -105,25 +105,18 @@ Substitua o texto pelo seu nome seguido do RU, conforme solicitado no enunciado.
 Crie primeiro o cliente e o produto. Use nos campos `clienteId` e `produtoId` os IDs realmente retornados pela API.
 
 ### Listar e consultar
-- `GET http://localhost:8080/api/clientes`
-- `GET http://localhost:8080/api/clientes/1`
-- `GET http://localhost:8080/api/produtos`
-- `GET http://localhost:8080/api/produtos/1`
-- `GET http://localhost:8080/api/pedidos`
-- `GET http://localhost:8080/api/pedidos/1`
+- `GET http://localhost:8082/api/clientes`
+- `GET http://localhost:8082/api/clientes/1`
+- `GET http://localhost:8082/api/produtos`
+- `GET http://localhost:8082/api/produtos/1`
+- `GET http://localhost:8082/api/pedidos`
+- `GET http://localhost:8082/api/pedidos/1`
 
 ### Excluir
-- `DELETE http://localhost:8080/api/clientes/1`
-- `DELETE http://localhost:8080/api/produtos/1`
-- `DELETE http://localhost:8080/api/pedidos/1`
+- `DELETE http://localhost:8082/api/clientes/1`
+- `DELETE http://localhost:8082/api/produtos/1`
+- `DELETE http://localhost:8082/api/pedidos/1`
 
 A exclusão retorna HTTP `204 No Content` quando concluída.
 
-## 5. Observações importantes para a entrega
 
-- O projeto implementa os CRUDs exigidos para as três entidades.
-- O banco H2 é relacional e está autorizado pelo enunciado.
-- Os endpoints recebem e retornam JSON.
-- A API usa as camadas MVC e os pacotes mínimos solicitados.
-- O código não cria prints fictícios do Postman. Execute os testes e capture as respostas reais para inserir no PDF.
-- O enunciado também exige um PDF com estudo de caso, diagrama de caso de uso UML, especificação da API, prints do Postman e link do repositório GitHub. Esses itens são entregáveis separados do código-fonte.
